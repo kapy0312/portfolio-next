@@ -71,7 +71,7 @@ const FEATURED = [
   {
     title: "VLT CNC 拋光系統",
     highlight:
-      "Siemens SINUMERIK ONE 五軸 CNC 拋光控制：TIA Portal 規劃拓樸與底層控制（MCP 面板、周邊、M Code），自動加工由 NC 程式執行；C# HMI（3GL）將加工表轉換生成 G Code，並整合參數管理、即時電流補償與手動／自動操作。單站已交付客戶試車；多站架構完成 1 主站 + 2 子站（虛擬軸）的 PUT/GET 交握驗證後階段性暫緩；已完成系統技術文件與場內模擬機建置。",
+      "Siemens SINUMERIK ONE 五軸 CNC 拋光控制：TIA Portal 規劃拓樸與底層控制（MCP 面板、周邊、M Code），自動加工由 NC 程式執行；C# HMI（3GL）將加工表轉換生成 G Code，並整合參數管理、即時電流補償與手動／自動操作。單站已交付客戶，並在客戶廠內實際投入加工；多站架構完成 1 主站 + 2 子站（虛擬軸）的 PUT/GET 交握驗證後階段性暫緩；已完成系統技術文件與場內模擬機建置。",
     tags: [
       "SINUMERIK ONE",
       "TIA Portal SCL / LAD",
@@ -96,7 +96,7 @@ const FEATURED = [
     highlight:
       "Bitfinex P2P 放貸自動化桌面應用，已上架 Whop 販售。使用者的 API Key 不離開本機；授權驗證移到 AWS Lambda，授權金鑰不再放在安裝檔內；新增 USD↔USDt 依 VWAP 一鍵切換資金。GitHub Actions 以 tag 自動建置 Windows / macOS 並發布更新。",
     metrics: [
-      { label: "自動化測試", value: "284" },
+      { label: "自動化測試", value: "200+" },
       { label: "平台", value: "Win / Mac" },
       { label: "銷售", value: "Whop" },
     ],

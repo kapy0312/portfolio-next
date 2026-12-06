@@ -13,7 +13,7 @@ Kevin Lai 的個人作品集網站。CIM / 工業 AI 工程師，橫跨 OT（Sie
 | 區塊 | 內容 |
 |---|---|
 | 精選作品 | [IIoT SCADA 平台](https://github.com/kapy0312/iot-scada-platform)（含 [Demo 影片](https://www.youtube.com/watch?v=DcHqKwXjdPI)）、[RAG Platform](https://github.com/kapy0312/rag-platform)（含 Live Demo 與 [Demo 影片](https://www.youtube.com/watch?v=nUIZQTsouj4)）、[VLT CNC 拋光系統](https://github.com/kapy0312/vlt-cnc-showcase)、[BFX Lending Bot](https://github.com/kapy0312/bfx-lending-bot-showcase) |
-| 案例故事（`/case-studies`） | 5 則：撤回錯誤的評估結論、誠實計算預警命中率、RAG 整合工業異常診斷、微調負向結果、API Key 外洩後的機制修正 |
+| 案例故事（`/case-studies`） | 6 則：撤回錯誤的評估結論、誠實計算預警命中率、多站 CNC 切換時的資料覆蓋、RAG 整合工業異常診斷、微調負向結果、API Key 外洩後的機制修正 |
 | 其他作品 | 本地 AI 服務群、[字幕生成器](https://github.com/kapy0312/subtitle-app)、[YT-Media-Extractor](https://github.com/kapy0312/YT-Media-Extractor)、皮克敏成長中心 |
 | 技能、經歷、證照 | OT / IT 雙欄技能、工作經歷、AWS SAA 證照、西門子業界講師 |
 
