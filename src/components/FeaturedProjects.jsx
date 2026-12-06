@@ -32,16 +32,17 @@ const FEATURED = [
     mediaPoster: "/videos/scada-poster.webp",
     architecture: "/architecture/scada.html",
     mediaType: "loop",
-    mediaAlt: "Demo：溫度劣化 → 趨勢預警 → 警戒告警與 AI 診斷 → claude.ai 透過雲端 MCP 查事件",
+    mediaAlt:
+      "Demo：溫度劣化 → 趨勢預警 → 警戒告警與 AI 診斷 → claude.ai 透過雲端 MCP 查事件",
   },
   {
     title: "RAG Platform",
     highlight:
       "自建 PDF 知識庫問答：向量 + BM25 + RRF + reranker 混合檢索，每個答案附檔名與頁碼；Claude Agent 自己決定查幾次、讀哪一頁；掃描頁自動 OCR。本機與 AWS Serverless 共用同一套程式碼，並提供 MCP 連接器給 Claude 使用。自建雙裁判評估框架，用數據決定每個設計。",
     metrics: [
-      { label: "Agent 正確", value: "12/12" },
-      { label: "本機 RAG 正確", value: "11/12" },
-      { label: "每題成本", value: "≈$0.015" },
+      { label: "沒答案時會拒答", value: "3/3" },
+      { label: "每個答案附出處", value: "檔名＋頁碼" },
+      { label: "Agent 每題成本", value: "≈$0.015" },
     ],
     badge: "Live Demo",
     tags: [
