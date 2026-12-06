@@ -448,7 +448,7 @@
     <div class="wrap">
         <h1>IIoT SCADA 完整架構圖</h1>
         <p class="sub">回答三個問題：一筆 PLC 數據從產生到上畫面走哪些路；一次異常怎麼變成有手冊依據的 AI 診斷；資料怎麼上雲讓 claude.ai
-            查得到。橘色實線是現場主流程，桃紅實線是雲端流程，紫色虛線是副流程，青色框是橫向支撐。更新於 2026-11-12（feature/cloud-sync）。</p>
+            查得到。橘色實線是現場主流程，桃紅實線是雲端流程，紫色虛線是副流程，青色框是橫向支撐。更新於 2026-12-06（main）。</p>
         <div class="diagram" role="region" aria-label="系統架構圖，可左右捲動" tabindex="0">
             <svg viewBox="0 0 1200 1680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt dd">
                 <title id="dt">IIoT SCADA 完整系統架構圖</title>
@@ -553,7 +553,7 @@
                 <text class="tr" x="578" y="269" text-anchor="middle">IF·25 特徵·連續 5 秒</text>
                 <rect class="bx bx-main" x="706" y="224" width="144" height="64" rx="7" />
                 <text class="tn" x="778" y="252" text-anchor="middle">ws_manager.py</text>
-                <text class="tr" x="778" y="269" text-anchor="middle">廣播給所有連線</text>
+                <text class="tr" x="778" y="269" text-anchor="middle">每連線各自送·不互卡</text>
 
                 <!-- 第三列 -->
                 <rect class="bx bx-main" x="506" y="334" width="144" height="64" rx="7" />
@@ -597,7 +597,7 @@
                 <text class="tr" x="606" y="780" text-anchor="middle">本機 MCP（stdio）</text>
                 <rect class="bx bx-note" x="706" y="746" width="144" height="44" rx="7" />
                 <text class="tn" x="778" y="764" text-anchor="middle">Qdrant :6343</text>
-                <text class="tr" x="778" y="780" text-anchor="middle">過渡備援·預定移除</text>
+                <text class="tr" x="778" y="780" text-anchor="middle">備援·尚未移除</text>
 
                 <!-- 瀏覽器 -->
                 <rect class="bx bx-main" x="998" y="128" width="180" height="64" rx="7" />
@@ -756,7 +756,7 @@
                 <text class="tr" x="688" y="1163" text-anchor="middle">每段 → 1024 維</text>
                 <rect class="bx bx-lane" x="812" y="1124" width="160" height="52" rx="7" />
                 <text class="tn" x="892" y="1146" text-anchor="middle">pgvector＋Qdrant</text>
-                <text class="tr" x="892" y="1163" text-anchor="middle">過渡期兩邊都寫</text>
+                <text class="tr" x="892" y="1163" text-anchor="middle">目前兩邊都寫</text>
                 <rect class="bx bx-lane" x="1016" y="1124" width="160" height="52" rx="7" />
                 <text class="tn" x="1096" y="1146" text-anchor="middle">同步上雲</text>
                 <text class="tr" x="1096" y="1163" text-anchor="middle">刪除→雲端標 deleted_at</text>
@@ -865,7 +865,7 @@
                 <text class="tr" x="484" y="1451" text-anchor="middle">每訊號 ≥5000 筆·模型滿 1 天</text>
                 <rect class="bx bx-lane" x="608" y="1412" width="160" height="52" rx="7" />
                 <text class="tn" x="688" y="1434" text-anchor="middle">取近 30 天</text>
-                <text class="tr" x="688" y="1451" text-anchor="middle">只用實機 S7-1511T</text>
+                <text class="tr" x="688" y="1451" text-anchor="middle">實機·正常範圍內的秒數</text>
                 <rect class="bx bx-lane" x="812" y="1412" width="160" height="52" rx="7" />
                 <text class="tn" x="892" y="1434" text-anchor="middle">IForest 訓練</text>
                 <text class="tr" x="892" y="1451" text-anchor="middle">100 棵樹·門檻取 0.1%</text>
@@ -916,8 +916,8 @@
                 <text class="tn" x="699.2" y="1626" text-anchor="middle">登入·audit_log</text>
                 <text class="tr" x="699.2" y="1643" text-anchor="middle">寫入操作留紀錄</text>
                 <rect class="bx bx-support" x="805.6" y="1598" width="184" height="64" rx="7" />
-                <text class="tn" x="897.6" y="1626" text-anchor="middle">pytest</text>
-                <text class="tr" x="897.6" y="1643" text-anchor="middle">155 passed·51 需資料庫</text>
+                <text class="tn" x="897.6" y="1626" text-anchor="middle">pytest＋CI</text>
+                <text class="tr" x="897.6" y="1643" text-anchor="middle">GitHub Actions 自動跑測試</text>
                 <rect class="bx bx-support" x="1004" y="1598" width="184" height="64" rx="7" />
                 <text class="tn" x="1096" y="1626" text-anchor="middle">.env 集中密碼</text>
                 <text class="tr" x="1096" y="1643" text-anchor="middle">容器不帶管理員帳密</text>
@@ -942,7 +942,7 @@
                     <li><span class="n">5</span><b>診斷</b>：章節＋讀值＋5 分鐘趨勢交給 qwen3:14b，只輸出 JSON（原因、處置），系統自己附上「手冊 §
                         章節・頁碼」，寫進事件並推到畫面。</li>
                     <li><span class="n c">6</span><b>同步上雲</b>：<code>cloud_sync.py</code> 每 60 秒把 10 秒彙整、事件、OEE、預警、手冊、設定
-                        6 類資料 upsert 到 Tiger Cloud。</li>
+                        6 類資料 upsert 到 Tiger Cloud（進行中的事件與預警也會同步）。</li>
                     <li><span class="n c">7</span><b>雲端查詢</b>：claude.ai 呼叫 Lambda 上的 MCP server，用唯讀帳號查 Tiger
                         Cloud；查手冊時問題向量改用 DeepInfra 的 bge-m3。</li>
                 </ol>
@@ -976,7 +976,7 @@
                         <tr>
                             <td>pgvector</td>
                             <td>Qdrant</td>
-                            <td>手冊向量已搬進 TimescaleDB 的 pgvector（可一起同步上雲）；Qdrant 只剩過渡期備援，預定移除。</td>
+                            <td>手冊向量已搬進 TimescaleDB 的 pgvector（可一起同步上雲）；Qdrant 目前仍雙寫當備援，尚未移除。</td>
                         </tr>
                         <tr>
                             <td>本機 MCP</td>
@@ -1014,7 +1014,7 @@
                     <li><b>OT 現場層</b>：S7-1511T 走 OPC UA（NS=3，PLC_1 → DataBlocksGlobal → DB1）。PLCSIM 上跑
                         <code>FB_MachineSim</code>（一階延遲、故障 1～5、漸進劣化）與 <code>FB_Production</code>，用
                         <code>plcsim_ctl.py</code> 重現各種情境。</li>
-                    <li><b>後端</b>：FastAPI + asyncio，以每秒一次的讀值迴圈為中心往外扇出；routers 管 REST 與登入，ws_manager 管 WebSocket。</li>
+                    <li><b>後端</b>：FastAPI + asyncio，以每秒一次的讀值迴圈為中心往外扇出；routers 管 REST 與登入，ws_manager 管 WebSocket，每個連線各自送出，卡住的連線不會拖慢讀值。</li>
                     <li><b>儲存</b>：一個 TimescaleDB 同時放時序資料（hypertable、continuous aggregate）、事件、設定與手冊向量（pgvector HNSW）。
                     </li>
                     <li><b>AI</b>：Isolation Forest 在後端推論；qwen3:14b 與 bge-m3 在桌機 Ollama，經 Tailscale 連線，資料不出自己的網路。</li>
@@ -1027,7 +1027,7 @@
                 <h2>重點技術與設計亮點<span class="tag">價值</span></h2>
                 <ul>
                     <li><b>對應 acatech 成熟度 L4／L5</b>：L4 透明化（為什麼發生：依手冊診斷原因）、L5 可預測（接下來會怎樣：趨勢預警），並用數據證明預警是準的。</li>
-                    <li><b>預警可量化</b>：乾淨測試（溫度每分鐘 +1.5°C）命中率 100%、漏報率 0%、平均提前 7 分 40 秒，預估誤差約 10 秒。</li>
+                    <li><b>預警可量化</b>：乾淨測試（溫度每分鐘 +1.5°C）在超標前 5～10 分鐘提醒，兩次預警都命中；漏報逐筆查原因並公開。</li>
                     <li><b>診斷可追溯</b>：章節由程式依訊號條件挑選，模型只寫兩句話；每筆診斷附手冊章節與頁碼，事件記下當時門檻。</li>
                     <li><b>邊緣優先</b>：告警、預警、診斷全在現場完成，斷網照常運作；雲端只收 10 秒彙整，用量約 22 MB。</li>
                     <li><b>同步不漏不重複</b>：watermark 確認後才前進、主鍵 upsert、每輪往回重疊、advisory lock 避免多程序衝突。</li>
@@ -1073,7 +1073,7 @@
                         </tr>
                         <tr>
                             <td>自動再訓練</td>
-                            <td>每小時檢查；每訊號 ≥ 5000 筆且模型滿 1 天；只用近 30 天 <code>S7-1511T</code> 實機資料</td>
+                            <td>每小時檢查；每訊號 ≥ 5000 筆且模型滿 1 天；只用近 30 天 <code>S7-1511T</code> 實機資料；訓練只用每個訊號都在正常範圍內的秒數，資料有空白就分段計算</td>
                             <td>ml/auto_trainer.py</td>
                         </tr>
                         <tr>
@@ -1267,7 +1267,7 @@ miss_rate = len(missed) / len(counted) if counted else None</code></pre>
                     <li>驗證資料來自 PLCSIM，尚未在實機長期運轉。</li>
                     <li>pypdf 只抽文字，掃描檔與圖片要先 OCR。</li>
                     <li>「知道了」只記在網頁內；確認、擱置、處理紀錄、主動通知還沒做。</li>
-                    <li>Qdrant 預定 11/19 後移除；acatech 第 6 階段（自適應、自動降載）未實作。</li>
+                    <li>Qdrant 仍保留為雙寫備援，尚未移除；acatech 第 6 階段（自適應、自動降載）未實作。</li>
                 </ul>
             </section>
 
