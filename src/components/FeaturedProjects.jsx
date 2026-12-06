@@ -7,9 +7,9 @@ const FEATURED = [
     highlight:
       "從 PLC 到 AI 的端對端工業監控：S7-1511T 經 OPC UA 每秒讀值，Isolation Forest 抓多訊號組合異常，本機 LLM 依設備手冊診斷原因並附章節頁碼；趨勢預警在超標前提醒，並同時公開命中率與漏報率。資料同步到 Tiger Cloud，claude.ai 透過雲端 MCP 直接查設備狀況與 OEE。驗證資料來自 PLCSIM 模擬，GitHub Actions CI 自動跑測試。",
     metrics: [
-      { label: "乾淨測試命中", value: "2/2" },
-      { label: "平均提前", value: "7分40秒" },
-      { label: "預估誤差", value: "≈10 秒" },
+      { label: "超標前提醒", value: "5～10 分鐘" },
+      { label: "讀值頻率", value: "每秒" },
+      { label: "AI 診斷", value: "附手冊頁碼" },
     ],
     tags: [
       "S7-1511T",

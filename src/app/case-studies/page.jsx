@@ -5,7 +5,7 @@ import { CASE_STUDIES } from "@/lib/caseStudies";
 export const metadata = {
   title: "Case Studies — Kevin Lai",
   description:
-    "工程案例故事：撤回錯誤的評估結論、誠實計算預警命中率、RAG 整合工業異常診斷、微調負向結果、API Key 外洩後的機制修正。",
+    "工程案例故事：撤回錯誤的評估結論、查出訓練資料汙染與漏報原因、多站 CNC 切換時的資料覆蓋、RAG 整合工業異常診斷、微調負向結果、API Key 外洩後的機制修正。",
 };
 
 export default function CaseStudiesPage() {
@@ -36,11 +36,17 @@ export default function CaseStudiesPage() {
           案例故事
         </h1>
 
-        <nav aria-label="案例目錄" className="mb-16 rounded-lg border border-white/[0.08] bg-white/[0.02] p-5">
+        <nav
+          aria-label="案例目錄"
+          className="mb-16 rounded-lg border border-white/[0.08] bg-white/[0.02] p-5"
+        >
           <ol className="flex flex-col gap-2 list-decimal list-inside text-sm text-muted">
             {CASE_STUDIES.map((s) => (
               <li key={s.slug}>
-                <a href={`#${s.slug}`} className="hover:text-cyan transition-colors duration-150">
+                <a
+                  href={`#${s.slug}`}
+                  className="hover:text-cyan transition-colors duration-150"
+                >
                   {s.title}
                 </a>
               </li>
@@ -64,7 +70,10 @@ export default function CaseStudiesPage() {
               </div>
               <div className="flex flex-col gap-4">
                 {story.paragraphs.map((p, i) => (
-                  <p key={i} className="text-sm md:text-base text-muted leading-relaxed">
+                  <p
+                    key={i}
+                    className="text-sm md:text-base text-muted leading-relaxed"
+                  >
                     {p}
                   </p>
                 ))}
