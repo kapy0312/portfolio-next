@@ -6,7 +6,7 @@ import { asset } from "@/lib/asset";
 
 const EXPERIENCES = [
   {
-    period: "2025/03 — 現在",
+    period: "2025/02 — 現在",
     role: "電控工程師（兼職・CNC / HMI 開發與技術指導）",
     company: "銓瑩電機有限公司（回任，每週約 2～2.5 天）",
     desc: "以兼職身分回任，非上班日依需求提供電話技術支援。負責 Siemens SINUMERIK ONE 五軸同動拋光機：以 TIA Portal 規劃拓樸與底層控制邏輯（MCP 面板、周邊、M Code），自動加工由 NC 程式執行；以 C#（Create MyHMI / 3GL）開發操作介面，將加工表轉換生成 G Code 並管理加工參數。單站已交付客戶，並在客戶廠內實際投入加工；多站架構完成 1 主站 + 2 子站（虛擬軸）交握驗證後階段性暫緩；並建置場內模擬機，用於程式驗證與新人伺服調機訓練，同時提供團隊技術支援與撰寫系統技術文件。其餘時間自主開發 BFX 放貸機器人（已上架販售的桌面軟體），近半年再投入 IIoT SCADA 與 RAG 知識庫平台，把 OPC UA、時序資料、LLM 與 AWS 雲端串成完整作品。",
@@ -48,10 +48,10 @@ const EXPERIENCES = [
     galleryNote: "證明文件已遮蔽簽名、官印與字號，正本可於面試時提供。",
   },
   {
-    period: "2018/09 — 2023/03",
+    period: "2017/10 — 2023/02",
     role: "PLC 電控工程師",
     company: "銓瑩電機有限公司",
-    desc: "4 年 7 個月，參與跨產業自動化控制專案（含獨立開發、協同開發，以及在客戶既有系統上追加功能），從電控盤配線、現場安裝試機到 PLC 程式撰寫皆有涉及。涵蓋拋光機五軸同動（Beckhoff CNC）、金屬製管機追剪與鑽尾螺絲成型機（Siemens 1511T 電子凸輪）、立式搪磨機（三菱 iQ-R / Siemens 1515SP PC2 雙平台實作）、玻璃雙邊機與掃邊機（三菱 iQ-R / ET200SP）、內外圓筒磨床與深孔加工機（Siemens 1511T / 三菱 FX5U）、壓空成型機（於客戶既有系統追加溫控，FX3U + Modbus RTU），以及與冷凍空調科的學術合作（Omron NX1P2），橫跨 Siemens、Mitsubishi、Omron、Beckhoff 四個平台。",
+    desc: "5 年 5 個月，參與跨產業自動化控制專案（含獨立開發、協同開發，以及在客戶既有系統上追加功能），從電控盤配線、現場安裝試機到 PLC 程式撰寫皆有涉及。涵蓋拋光機五軸同動（Beckhoff CNC）、金屬製管機追剪與鑽尾螺絲成型機（Siemens 1511T 電子凸輪）、立式搪磨機（三菱 iQ-R / Siemens 1515SP PC2 雙平台實作）、玻璃雙邊機與掃邊機（三菱 iQ-R / ET200SP）、內外圓筒磨床與深孔加工機（Siemens 1511T / 三菱 FX5U）、壓空成型機（於客戶既有系統追加溫控，FX3U + Modbus RTU），以及與冷凍空調科的學術合作（Omron NX1P2），橫跨 Siemens、Mitsubishi、Omron、Beckhoff 四個平台。",
     tags: [
       "Siemens S7-1511T",
       "電子凸輪",
